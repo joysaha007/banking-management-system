@@ -1,0 +1,155 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="AccountStatement" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a6a9696-b836-43cf-83ac-6264fb57e066">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Postgre Data Adapter"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<parameter name="account_number" class="java.lang.String"/>
+	<query language="sql"><![CDATA[SELECT
+    id,
+    from_acc_id,
+    to_acc_id,
+    amount,
+    tran_type,
+    tran_date
+FROM "transaction"
+WHERE (from_acc_id = $P{account_number}
+    OR to_acc_id = $P{account_number})
+  AND status = 'SUCCESS'
+ORDER BY id]]></query>
+	<field name="id" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id"/>
+		<property name="com.jaspersoft.studio.field.label" value="id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="transaction"/>
+	</field>
+	<field name="from_acc_id" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="from_acc_id"/>
+		<property name="com.jaspersoft.studio.field.label" value="from_acc_id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="transaction"/>
+	</field>
+	<field name="to_acc_id" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="to_acc_id"/>
+		<property name="com.jaspersoft.studio.field.label" value="to_acc_id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="transaction"/>
+	</field>
+	<field name="amount" class="java.lang.Float">
+		<property name="com.jaspersoft.studio.field.name" value="amount"/>
+		<property name="com.jaspersoft.studio.field.label" value="amount"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="transaction"/>
+	</field>
+	<field name="tran_type" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tran_type"/>
+		<property name="com.jaspersoft.studio.field.label" value="tran_type"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="transaction"/>
+	</field>
+	<field name="tran_date" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="tran_date"/>
+		<property name="com.jaspersoft.studio.field.label" value="tran_date"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="transaction"/>
+	</field>
+	<variable name="txn_change" class="java.lang.Float">
+		<expression><![CDATA[$P{account_number}.equals($F{to_acc_id})
+? $F{amount}
+: ($P{account_number}.equals($F{from_acc_id}) ? -$F{amount} : 0f)]]></expression>
+	</variable>
+	<variable name="running_balance" calculation="Sum" class="java.lang.Float">
+		<expression><![CDATA[$V{txn_change}]]></expression>
+	</variable>
+	<background splitType="Stretch"/>
+	<title height="81" splitType="Stretch">
+		<element kind="staticText" uuid="d835f297-3525-4202-93c7-4da301a6462c" x="197" y="10" width="160" height="20" fontSize="14.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[ACCOUNT STATEMENT]]></text>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="textField" uuid="4cb4ed66-9bfe-4210-a125-84a8e5c03d40" x="21" y="51" width="159" height="20">
+			<expression><![CDATA["Account Number : " + $P{account_number}]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="textField" uuid="f5302452-ee13-4511-9ada-84409c63c890" x="400" y="50" width="80" height="20" pattern="MMMMM dd, yyyy">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="textField" uuid="3d4631ae-904e-456a-8a14-91ca148aabb3" x="480" y="50" width="74" height="20" pattern="HH:mm">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="line" uuid="8813c048-ab65-4654-b0a6-8eaf3de9b8ef" x="10" y="1" width="535" height="1"/>
+		<element kind="line" uuid="e04a6651-9d61-4365-86f5-e6cce810d1ee" x="15" y="70" width="529" height="2"/>
+		<element kind="staticText" uuid="740cc14f-93d7-428c-8001-6e5654f568c5" x="229" y="30" width="100" height="20" fontSize="12.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[ABC BANK]]></text>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</title>
+	<columnHeader height="41" splitType="Stretch">
+		<element kind="staticText" uuid="027eb73a-9566-4887-bc54-23476196392a" x="0" y="0" width="90" height="20" fontSize="12.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[tran_date]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="78aa3684-beeb-4ca2-bcbd-d73d1b646f83"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="8e1c5a13-e9aa-4669-af34-fe1f03da3bca" x="90" y="0" width="90" height="20" fontSize="12.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[from_acc_id]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0836e4b0-fdcb-4454-997d-a3c537dcfa58"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="fb5fde52-782c-437a-b0d6-9aa658d5d7c2" x="180" y="0" width="80" height="20" fontSize="12.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[to_acc_id]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b61108b0-3930-4cfe-a08e-b026f8a26a44"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="2752c748-e8b2-44fb-960a-a6a0e0facb6f" x="260" y="0" width="90" height="20" fontSize="12.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[amount]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1598852e-396d-4528-be47-f061c5bd8831"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="3c763dfd-1a9d-4e7d-b4f4-958ba131f796" x="350" y="0" width="100" height="20" fontSize="12.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[tran_type]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d9fcfcfd-2d02-426d-ad8d-82042c90ea46"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="2713e6a8-8ce3-44f6-a8cc-a42cdcdf0900" x="450" y="0" width="104" height="20" fontSize="12.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[Balance]]></text>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</columnHeader>
+	<detail>
+		<band height="42" splitType="Stretch">
+			<element kind="textField" uuid="e16b5498-4c45-4be4-a015-2b4d4e836e67" x="0" y="0" width="90" height="20" hTextAlign="Center">
+				<expression><![CDATA[new java.text.SimpleDateFormat("dd/MM/yyyy").format($F{tran_date})]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="78aa3684-beeb-4ca2-bcbd-d73d1b646f83"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</element>
+			<element kind="textField" uuid="f61cfece-79bb-464b-9be8-c57bb0a5c7f3" x="90" y="0" width="90" height="20" hTextAlign="Center">
+				<expression><![CDATA[$F{from_acc_id}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0836e4b0-fdcb-4454-997d-a3c537dcfa58"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</element>
+			<element kind="textField" uuid="67344378-2620-4e35-84c9-b73563997fe5" x="180" y="0" width="80" height="20" hTextAlign="Center">
+				<expression><![CDATA[$F{to_acc_id}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b61108b0-3930-4cfe-a08e-b026f8a26a44"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</element>
+			<element kind="textField" uuid="37f00864-a333-431f-b82f-17b3f30952ff" x="260" y="0" width="90" height="20" hTextAlign="Center">
+				<expression><![CDATA[$F{amount}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1598852e-396d-4528-be47-f061c5bd8831"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</element>
+			<element kind="textField" uuid="a4c55f08-85b1-400d-a340-75024bb3e2a5" x="350" y="0" width="100" height="20" hTextAlign="Center">
+				<expression><![CDATA[$F{tran_type}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d9fcfcfd-2d02-426d-ad8d-82042c90ea46"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</element>
+			<element kind="textField" uuid="a8112fc1-fcf5-416a-9e0c-c33e0e941c60" x="450" y="0" width="104" height="20" hTextAlign="Center">
+				<expression><![CDATA[$V{running_balance}]]></expression>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</element>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+	</detail>
+	<pageFooter height="37">
+		<element kind="textField" uuid="c31250f2-02ad-4c04-93c1-bdc747ca88fc" x="10" y="9" width="110" height="20" bold="true">
+			<expression><![CDATA[$V{PAGE_NUMBER}]]></expression>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</pageFooter>
+</jasperReport>
